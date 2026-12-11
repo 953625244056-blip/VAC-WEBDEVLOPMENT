@@ -1,0 +1,184 @@
+
+import React, { useState } from "react";
+
+export default function App() {
+  const [user, setUser] = useState("");
+  const [computer, setComputer] = useState("");
+  const [result, setResult] = useState("Let's Start the Game!");
+  const [message, setMessage] = useState("You can do it! 💪");
+  const [userScore, setUserScore] = useState(0);
+  const [computerScore, setComputerScore] = useState(0);
+
+  const choices = [
+    { name: "Stone", emoji: "🪨" },
+    { name: "Paper", emoji: "📄" },
+    { name: "Scissors", emoji: "✂️" }
+  ];
+
+  function play(choice) {
+    const random = choices[
+      Math.floor(Math.random() * choices.length)
+    ];
+
+    setUser(choice);
+    setComputer(random.name);
+
+    if (choice === random.name) {
+      setResult("🤝 It's a Tie!");
+      setMessage("Great try! Play again! 😊");
+    }
+    else if (
+      (choice === "Stone" && random.name === "Scissors") ||
+      (choice === "Paper" && random.name === "Stone") ||
+      (choice === "Scissors" && random.name === "Paper")
+    ) {
+      setResult("🎉 YOU WIN!");
+      setUserScore(s => s + 1);
+
+      const compliments = [
+        "Amazing! You are a champion! 🏆",
+        "Excellent! Brilliant move! 🌟",
+        "Wow! You are super smart! ❤️",
+        "Fantastic! Keep shining! ✨",
+        "Outstanding! You nailed it! 🔥",
+        "You are unstoppable! 💪"
+      ];
+
+      setMessage(
+        compliments[Math.floor(Math.random() * compliments.length)]
+      );
+    }
+    else {
+      setResult("🤖 COMPUTER WINS!");
+      setComputerScore(s => s + 1);
+      setMessage("Don't give up! You can win the next round! 💪");
+    }
+  }
+
+  function reset() {
+    setUser("");
+    setComputer("");
+    setResult("Let's Start the Game!");
+    setMessage("Ready for another challenge? ❤️");
+    setUserScore(0);
+    setComputerScore(0);
+  }
+
+  const emoji = name =>
+    choices.find(c => c.name === name)?.emoji || "❔";
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "linear-gradient(135deg,#141e30,#243b55)",
+      color: "white",
+      textAlign: "center",
+      fontFamily: "Arial",
+      padding: "25px 12px"
+    }}>
+
+      <h1 style={{fontSize: "32px"}}>
+        🎮 Stone Paper Scissors
+      </h1>
+
+      <h2 style={{color: "#ffd700"}}>
+        YOU 👩 VS COMPUTER 🤖
+      </h2>
+
+      <div style={{
+        display: "flex",
+        justifyContent: "center",
+        gap: "20px",
+        flexWrap: "wrap",
+        margin: "30px auto"
+      }}>
+
+        <div style={{
+          background: "#ffffff",
+          color: "#222",
+          padding: "20px",
+          borderRadius: "20px",
+          width: "260px"
+        }}>
+          <h2>👩 YOU</h2>
+          <h1 style={{fontSize: "55px"}}>
+            {emoji(user)}
+          </h1>
+          <h3>{user || "Your Choice"}</h3>
+          <h2>Score: {userScore}</h2>
+        </div>
+
+        <div style={{
+          background: "#ffffff",
+          color: "#222",
+          padding: "20px",
+          borderRadius: "20px",
+          width: "260px"
+        }}>
+          <h2>🤖 COMPUTER</h2>
+          <h1 style={{fontSize: "55px"}}>
+            {emoji(computer)}
+          </h1>
+          <h3>{computer || "Computer Choice"}</h3>
+          <h2>Score: {computerScore}</h2>
+        </div>
+
+      </div>
+
+      <h2>Choose Your Move 👇</h2>
+
+      {choices.map(choice => (
+        <button
+          key={choice.name}
+          onClick={() => play(choice.name)}
+          style={{
+            padding: "15px 20px",
+            margin: "8px",
+            borderRadius: "15px",
+            border: "none",
+            background: "#ffd700",
+            fontSize: "18px",
+            cursor: "pointer",
+            fontWeight: "bold"
+          }}
+        >
+          {choice.emoji} {choice.name}
+        </button>
+      ))}
+
+      <div style={{
+        background: "#ffffff",
+        color: "#222",
+        padding: "20px",
+        borderRadius: "15px",
+        maxWidth: "550px",
+        margin: "30px auto"
+      }}>
+        <h1>{result}</h1>
+        <h2 style={{color: "#7b2ff7"}}>
+          {message}
+        </h2>
+      </div>
+
+      <button
+        onClick={reset}
+        style={{
+          padding: "15px 30px",
+          borderRadius: "12px",
+          border: "none",
+          background: "#ff4757",
+          color: "white",
+          fontSize: "18px",
+          cursor: "pointer"
+        }}
+      >
+        🔄 Restart Game
+      </button>
+
+      <h3 style={{marginTop: "30px", color: "#ffd700"}}>
+        ⭐ Believe in Yourself! Never Give Up! ⭐
+      </h3>
+
+    </div>
+  );
+}
